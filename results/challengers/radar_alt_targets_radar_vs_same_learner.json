@@ -1,0 +1,311 @@
+{
+ "tag": "radar_vs_same_learner",
+ "reference": "lgbm_tuned",
+ "names": [
+  "lgbm_tuned",
+  "lgbm_radar"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "n_boot": 2000,
+ "winters": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "targets": {
+  "strict@60": {
+   "positives": 200,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_tuned": 0.04783995952145958,
+    "lgbm_radar": 0.06875990239583328
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.020919942874373702,
+     "ci95": [
+      -0.011475290678982434,
+      0.05133935461072056
+     ],
+     "share_above_0": 0.9095
+    }
+   }
+  },
+  "fast_fall@60": {
+   "positives": 136,
+   "rows": 1203957,
+   "ap": {
+    "lgbm_tuned": 0.04847989479547508,
+    "lgbm_radar": 0.06813921462372058
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.0196593198282455,
+     "ci95": [
+      -0.026390448935816317,
+      0.059568194374343374
+     ],
+     "share_above_0": 0.842
+    }
+   }
+  },
+  "station_only@60": {
+   "positives": 253,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_tuned": 0.04992489902148317,
+    "lgbm_radar": 0.06629342526230894
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.01636852624082577,
+     "ci95": [
+      -0.019277788533115413,
+      0.0546440735544655
+     ],
+     "share_above_0": 0.819
+    }
+   }
+  },
+  "nbhd50@60": {
+   "positives": 435,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_tuned": 0.05221760839599673,
+    "lgbm_radar": 0.07440565925557716
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.02218805085958043,
+     "ci95": [
+      0.0010252964607148282,
+      0.041771675793363175
+     ],
+     "share_above_0": 0.9815
+    }
+   }
+  },
+  "rejected_only@60": {
+   "positives": 65,
+   "rows": 1203821,
+   "ap": {
+    "lgbm_tuned": 0.010039749566569474,
+    "lgbm_radar": 0.009616420433942228
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": -0.00042332913262724606,
+     "ci95": [
+      -0.01605315355889791,
+      0.02818888501271399
+     ],
+     "share_above_0": 0.4545
+    }
+   }
+  },
+  "arrival@60": {
+   "positives": 76,
+   "rows": 937360,
+   "ap": {
+    "lgbm_tuned": 0.0472486215186579,
+    "lgbm_radar": 0.08448664326834418
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.03723802174968628,
+     "ci95": [
+      0.0035254756124669393,
+      0.07433316430284376
+     ],
+     "share_above_0": 0.9855
+    }
+   }
+  },
+  "type_three_signal@60": {
+   "positives": 136,
+   "rows": 1203957,
+   "ap": {
+    "lgbm_tuned": 0.057250078497166526,
+    "lgbm_radar": 0.06794527781916734
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.010695199322000817,
+     "ci95": [
+      -0.035095221055649974,
+      0.047211161605400745
+     ],
+     "share_above_0": 0.699
+    }
+   }
+  },
+  "type_two_signal@60": {
+   "positives": 64,
+   "rows": 1203885,
+   "ap": {
+    "lgbm_tuned": 0.003324113529836894,
+    "lgbm_radar": 0.011595724338957645
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.008271610809120752,
+     "ci95": [
+      0.002760514297033072,
+      0.03785474650044633
+     ],
+     "share_above_0": 1.0
+    }
+   }
+  },
+  "strict@180": {
+   "positives": 662,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_tuned": 0.051136865158380417,
+    "lgbm_radar": 0.05596071678705646
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.004823851628676046,
+     "ci95": [
+      -0.005725080628616644,
+      0.015714879223769945
+     ],
+     "share_above_0": 0.8265
+    }
+   }
+  },
+  "fast_fall@180": {
+   "positives": 433,
+   "rows": 1203792,
+   "ap": {
+    "lgbm_tuned": 0.04819076527812443,
+    "lgbm_radar": 0.05096828255260535
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.0027775172744809173,
+     "ci95": [
+      -0.01051086801512652,
+      0.01574709109013161
+     ],
+     "share_above_0": 0.6945
+    }
+   }
+  },
+  "station_only@180": {
+   "positives": 848,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_tuned": 0.05688195601687053,
+    "lgbm_radar": 0.0544832217568193
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": -0.00239873426005123,
+     "ci95": [
+      -0.013633869965646195,
+      0.00818333626927717
+     ],
+     "share_above_0": 0.4055
+    }
+   }
+  },
+  "nbhd50@180": {
+   "positives": 1304,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_tuned": 0.07820161440208756,
+    "lgbm_radar": 0.08188438455774877
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.003682770155661208,
+     "ci95": [
+      -0.01108276588392695,
+      0.017958728359495954
+     ],
+     "share_above_0": 0.7245
+    }
+   }
+  },
+  "rejected_only@180": {
+   "positives": 222,
+   "rows": 1203359,
+   "ap": {
+    "lgbm_tuned": 0.011204437248592429,
+    "lgbm_radar": 0.006915244343534364
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": -0.004289192905058065,
+     "ci95": [
+      -0.01330469399751139,
+      0.0002210443030475485
+     ],
+     "share_above_0": 0.04
+    }
+   }
+  },
+  "arrival@180": {
+   "positives": 310,
+   "rows": 937360,
+   "ap": {
+    "lgbm_tuned": 0.06137314908064277,
+    "lgbm_radar": 0.059376444995950295
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": -0.001996704084692477,
+     "ci95": [
+      -0.013075277829991757,
+      0.009304176515987007
+     ],
+     "share_above_0": 0.4105
+    }
+   }
+  },
+  "type_three_signal@180": {
+   "positives": 444,
+   "rows": 1203803,
+   "ap": {
+    "lgbm_tuned": 0.05446819980001337,
+    "lgbm_radar": 0.05369338709105679
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": -0.0007748127089565807,
+     "ci95": [
+      -0.014306156303228824,
+      0.012161150486142601
+     ],
+     "share_above_0": 0.5215
+    }
+   }
+  },
+  "type_two_signal@180": {
+   "positives": 218,
+   "rows": 1203577,
+   "ap": {
+    "lgbm_tuned": 0.0060756898201605285,
+    "lgbm_radar": 0.009752489796751172
+   },
+   "minus_reference": {
+    "lgbm_radar": {
+     "point": 0.003676799976590643,
+     "ci95": [
+      0.0012629504181525793,
+      0.011077023766509672
+     ],
+     "share_above_0": 0.9975
+    }
+   }
+  }
+ }
+}

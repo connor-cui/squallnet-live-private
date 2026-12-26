@@ -406,9 +406,32 @@ CANDIDATES.update(ROUND4)
 ROUND4_FAMILY = ("lgbm_radar", "v1_radar", "lgbm_mono_radar", "lgbm_radar_obj")
 
 
+# AI-assisted (Claude), 2026-12-26: round 5 (protocol section 11). lgbm_radar plus
+# what the band already did at the stations it crossed (bandimpact.py).
+def _impact():
+    from .bandimpact import COLUMNS as IMPACT
+    from .features import INGREDIENTS, TRIGGER
+    cols = list(INGREDIENTS + TRIGGER) + _radar_cols() + list(IMPACT)
+
+    def fit_fn(train, valid, seed):
+        g = TunedGBM32(seed=seed)
+        g.features = cols
+        return g.fit(train, valid)
+    fit_fn._extra_code = ("radarfx.py", "mrms.py", "bandimpact.py")
+    fit_fn._opts = {"kind": "radar_impact"}
+    fit_fn._uses_extra = True
+    fit_fn._extra_src = (TunedGBM32,)
+    fit_fn._extra_data = tuple(f"radar_impact_{w}.parquet" for w in sorted(DEV_WINTERS))
+    fit_fn._columns = list(dict.fromkeys(KEEP + cols))
+    return fit_fn
+
+
+CANDIDATES["lgbm_radar_impact"] = _impact()
+
+
 # ---------- running ---------------------------------------------------------
 def load_frames(winters=DEV_WINTERS, extended: bool = False, new_features: bool = False,
-                radar: bool = False) -> dict:
+                radar: bool = False, impact: bool = False) -> dict:
     """Development feature frames. extended=True joins the round-3 columns of
     features_x (same rows; the frame hash ignores them, so earlier caches stay valid).
     new_features=True (AI-assisted (Claude), 2026-12-06) joins newfeatures.py columns."""
@@ -419,6 +442,9 @@ def load_frames(winters=DEV_WINTERS, extended: bool = False, new_features: bool 
     if radar:                        # AI-assisted (Claude), 2026-12-10: round 4 (protocol section 10)
         from .radarfx import join_radar
         fr = {w: join_radar(d, w) for w, d in fr.items()}
+    if impact:
+        from .bandimpact import join_impact
+        fr = {w: join_impact(d, w) for w, d in fr.items()}
     return fr
 
 
@@ -494,7 +520,9 @@ def _frame_sha(df: pd.DataFrame, extra: bool = False) -> str:
     from .radarobj import COLUMNS as OBJ_COLS
     rx = set(RADAR_COLS + OBJ_COLS) & set(df.columns)
     nx = nx | rx                      # radar columns never enter the base hash (2026-12-10)
-    base = df[[c for c in df.columns if c not in (x | nx)]] if (x | nx) else df
+    from .bandimpact import COLUMNS as IMPACT_COLS
+    skip = x | nx | set(IMPACT_COLS)  # impact tables are hashed as files by their recipe (2026-12-26)
+    base = df[[c for c in df.columns if c not in skip]] if skip & set(df.columns) else df
     h = hashlib.sha256(pd.util.hash_pandas_object(base, index=False).to_numpy().tobytes())
     if extra:
         ver = df.attrs.get("x_version")

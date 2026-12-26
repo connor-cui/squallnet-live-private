@@ -155,3 +155,20 @@ AI-assisted (Claude), 2026-12-10, see `ai_log.md`. Connor told Claude to researc
   - the gain split by squall type (R7);
   - neighbourhood AP within 50 km (R8).
 - **Shadow model:** a round-4 candidate that is "better than v1" can only become a live shadow model through its own pre-registration, which is Connor's decision.
+
+## 11. Round 5: what the band did upstream (registered 2026-12-26, before any round-5 fit)
+
+AI-assisted (Claude), 2026-12-26, see `ai_log.md`. Exploratory, like rounds 1–4. The frozen model and the holdout are untouched.
+
+- **Basis, and its limit:** `results/challengers/false_alarm_anatomy_2026-12-26.json`. Of the top false alarms of `lgbm_radar` at 60 min (as many alarms as onsets), 39% are bands that arrived without visibility falling to 1 mile, 27% fell to 1 mile or less without being a strict onset, 19% are echo that never came, and about 8% are near misses in time or within 50 km. This breakdown used the same development winters that will score the candidate, so a gain here is a hypothesis for unseen data, not proof.
+- **Hypothesis H2:** reflectivity alone does not say whether a band collapses visibility, but reports from stations it already crossed do.
+- **New inputs:** `bandimpact.COLUMNS`. METARs from other stations (reported ≥ 10 min before the issue) are moved along the observed radar motion; those within 40 km of the track and due at the station in the next hour, or in hours 1–3, are summarised as visibility, visibility drop, temperature drop, pressure jump, gust, and the arrival time of the nearest collapse.
+
+| Candidate | What it is | Falsifiable mechanism check |
+|---|---|---|
+| `lgbm_radar_impact` | `lgbm_radar` + the columns above | The share of top false alarms where echo came without a collapse goes down |
+| `blend_v1_radar` | Equal-weight mean of the calibrated logits of v1 and `lgbm_radar` (campaign R11, nothing tuned) | None; it asks whether v1 still adds anything |
+
+- **Rules:** reference `lgbm_radar` (seeds 0, 1, 2 for every model), m = 0.005, 2,000 day resamples, 60 and 180 min, at least 3 of 5 winters won. Each is also reported against v1.
+- **Holm family:** the two candidates above. A later idea needs its own section, written before its fit.
+- **If `lgbm_radar_impact` does not beat `lgbm_radar`:** report it as a null result; do not retune the 40 km track or the time windows on these winters.

@@ -807,11 +807,11 @@ def cmd_features_xn(a):
 def cmd_challenger_compare(a):
     from . import challenger
     ext = {"none": False, "filtered": True, "unfiltered": "unfiltered"}[a.extended]
-    frames = challenger.load_frames(extended=ext, new_features=a.new_features, radar=a.radar)
+    frames = challenger.load_frames(extended=ext, new_features=a.new_features, radar=a.radar, impact=a.impact)
     seeds = tuple(int(x) for x in a.seeds.split(","))
     fam = tuple(a.family.split(",")) if a.family else None
     res = challenger.compare(a.names.split(","), frames=frames, seeds=seeds, n_boot=a.n_boot, tag=a.tag,
-                             decision_run=a.decision_run, family=fam)
+                             decision_run=a.decision_run, family=fam, reference=a.reference)
     print(json.dumps(res.get("decisions"), indent=1, default=str))
     print(f"full result: results/challengers/compare_{a.tag}.json")
 
@@ -1236,6 +1236,8 @@ def main(argv=None):
     p.add_argument("--tag", required=True); p.add_argument("--family", help="comma list for the Holm family")
     p.add_argument("--new-features", action="store_true", help="join newfeatures.py columns (needed by *_new)")
     p.add_argument("--radar", action="store_true", help="join radar_features columns (needed by round 4)")
+    p.add_argument("--impact", action="store_true", help="join radar_impact columns (needed by round 5)")
+    p.add_argument("--reference", default="v1", help="model the others are compared with")
     p.add_argument("--decision-run", action="store_true"); p.set_defaults(f=cmd_challenger_compare)
     p = sub.add_parser("alt-targets", help="campaign R6-R8: AP under alternative targets (report only)")
     p.add_argument("--names", required=True); p.add_argument("--seeds", default="0,1,2")

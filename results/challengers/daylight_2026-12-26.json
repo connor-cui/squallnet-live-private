@@ -1,0 +1,202 @@
+{
+ "60 min, night": {
+  "onset_rows": 61,
+  "event_rate": 4.190501405108295e-05,
+  "v1": {
+   "forecast_to_observed": 1.3981940975322606,
+   "ci95": [
+    0.97,
+    2.23
+   ]
+  },
+  "lgbm_tuned": {
+   "forecast_to_observed": 1.2702392862967629,
+   "ci95": [
+    0.89,
+    1.99
+   ]
+  },
+  "lgbm_radar": {
+   "forecast_to_observed": 1.4325862409603012,
+   "ci95": [
+    1.0,
+    2.22
+   ]
+  }
+ },
+ "60 min, low sun": {
+  "onset_rows": 40,
+  "event_rate": 0.0001046213443469691,
+  "v1": {
+   "forecast_to_observed": 0.6718893978663871,
+   "ci95": [
+    0.45,
+    1.02
+   ]
+  },
+  "lgbm_tuned": {
+   "forecast_to_observed": 0.7457163768253185,
+   "ci95": [
+    0.52,
+    1.11
+   ]
+  },
+  "lgbm_radar": {
+   "forecast_to_observed": 0.770614041477945,
+   "ci95": [
+    0.54,
+    1.15
+   ]
+  }
+ },
+ "60 min, mid": {
+  "onset_rows": 53,
+  "event_rate": 0.0001045590318099465,
+  "v1": {
+   "forecast_to_observed": 0.9546817351422601,
+   "ci95": [
+    0.65,
+    1.48
+   ]
+  },
+  "lgbm_tuned": {
+   "forecast_to_observed": 0.9390874539445614,
+   "ci95": [
+    0.67,
+    1.4
+   ]
+  },
+  "lgbm_radar": {
+   "forecast_to_observed": 0.8793258962428502,
+   "ci95": [
+    0.66,
+    1.29
+   ]
+  }
+ },
+ "60 min, high sun": {
+  "onset_rows": 46,
+  "event_rate": 0.00010505467661695925,
+  "v1": {
+   "forecast_to_observed": 0.8750238363693077,
+   "ci95": [
+    0.59,
+    1.48
+   ]
+  },
+  "lgbm_tuned": {
+   "forecast_to_observed": 0.9254491706596799,
+   "ci95": [
+    0.61,
+    1.63
+   ]
+  },
+  "lgbm_radar": {
+   "forecast_to_observed": 0.7479292430829172,
+   "ci95": [
+    0.53,
+    1.24
+   ]
+  }
+ },
+ "180 min, night": {
+  "onset_rows": 194,
+  "event_rate": 0.000133271684031313,
+  "v1": {
+   "forecast_to_observed": 1.477042393434779,
+   "ci95": [
+    1.03,
+    2.36
+   ]
+  },
+  "lgbm_tuned": {
+   "forecast_to_observed": 1.4210959195350998,
+   "ci95": [
+    1.01,
+    2.21
+   ]
+  },
+  "lgbm_radar": {
+   "forecast_to_observed": 1.5162213854772364,
+   "ci95": [
+    1.08,
+    2.36
+   ]
+  }
+ },
+ "180 min, low sun": {
+  "onset_rows": 114,
+  "event_rate": 0.00029817083138886194,
+  "v1": {
+   "forecast_to_observed": 0.7508618954896215,
+   "ci95": [
+    0.54,
+    1.11
+   ]
+  },
+  "lgbm_tuned": {
+   "forecast_to_observed": 0.8465743606946399,
+   "ci95": [
+    0.62,
+    1.24
+   ]
+  },
+  "lgbm_radar": {
+   "forecast_to_observed": 0.8984006865614619,
+   "ci95": [
+    0.67,
+    1.32
+   ]
+  }
+ },
+ "180 min, mid": {
+  "onset_rows": 194,
+  "event_rate": 0.000382725512662823,
+  "v1": {
+   "forecast_to_observed": 0.8424048746489129,
+   "ci95": [
+    0.64,
+    1.11
+   ]
+  },
+  "lgbm_tuned": {
+   "forecast_to_observed": 0.9091344321786002,
+   "ci95": [
+    0.71,
+    1.19
+   ]
+  },
+  "lgbm_radar": {
+   "forecast_to_observed": 0.8290048324741425,
+   "ci95": [
+    0.66,
+    1.08
+   ]
+  }
+ },
+ "180 min, high sun": {
+  "onset_rows": 160,
+  "event_rate": 0.0003654075708415974,
+  "v1": {
+   "forecast_to_observed": 0.8511954485386258,
+   "ci95": [
+    0.58,
+    1.46
+   ]
+  },
+  "lgbm_tuned": {
+   "forecast_to_observed": 0.9357648146431086,
+   "ci95": [
+    0.62,
+    1.64
+   ]
+  },
+  "lgbm_radar": {
+   "forecast_to_observed": 0.7858304893616006,
+   "ci95": [
+    0.53,
+    1.33
+   ]
+  }
+ }
+}

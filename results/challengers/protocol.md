@@ -186,3 +186,13 @@ AI-assisted (Claude), 2026-12-26, see `ai_log.md`. Exploratory, like rounds 1–
 
 - **Rules:** reference `lgbm_radar` (seeds 0, 1, 2), m = 0.005, 2,000 day resamples, 60 and 180 min, at least 3 of 5 winters won. Holm family of one.
 - **Selection across rounds:** rounds 4–6 together test six radar candidates on the same 76 onset days. Whichever looks best is expected to look too good. Any reported gain needs a shrinkage estimate (`devstats.shrink_estimates`) and a check on data not used here, which is Connor's decision.
+
+## 13. Round 7: night offset (registered 2026-12-26, before it was scored)
+
+AI-assisted (Claude), 2026-12-26, see `ai_log.md`. Exploratory, like rounds 1–6.
+
+- **Basis, and its limit:** `results/challengers/daylight_2026-12-26.json`. With the sun more than 6° below the horizon, v1, `lgbm_tuned` and `lgbm_radar` all forecast 1.4–1.5 times too many onsets at 180 min, and no model has a daylight input. A known cause is that the same snow gives a longer visibility at night; weaker convection at night would look the same. The bias was seen on the winters that score the fix, so only the fitting is out of sample, not the idea.
+- **Candidate `lgbm_radar_night`:** `lgbm_radar` with one log-odds shift at night and one by day (`daylight.py`), fitted per fold and horizon on the validation winter, applied to the test winter. Nothing is tuned; the −6° limit is civil twilight.
+- **Rules:** reference `lgbm_radar`, m = 0.005, 2,000 day resamples, 60 and 180 min, at least 3 of 5 winters won. Holm family of one. The same offset is reported for v1 and `lgbm_tuned` without a verdict.
+- **Mechanism check:** the night forecast-to-observed ratio on test winters moves toward 1 without the daytime ratio getting worse.
+- **If it fails:** keep daylight only as a plain input for a future refit; do not try other sun-angle limits on these winters.

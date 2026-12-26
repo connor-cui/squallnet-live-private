@@ -172,3 +172,17 @@ AI-assisted (Claude), 2026-12-26, see `ai_log.md`. Exploratory, like rounds 1–
 - **Rules:** reference `lgbm_radar` (seeds 0, 1, 2 for every model), m = 0.005, 2,000 day resamples, 60 and 180 min, at least 3 of 5 winters won. Each is also reported against v1.
 - **Holm family:** the two candidates above. A later idea needs its own section, written before its fit.
 - **If `lgbm_radar_impact` does not beat `lgbm_radar`:** report it as a null result; do not retune the 40 km track or the time windows on these winters.
+
+## 12. Round 6: collapse first, strict squall second (registered 2026-12-26, before any round-6 fit)
+
+AI-assisted (Claude), 2026-12-26, see `ai_log.md`. Exploratory, like rounds 1–5. Written before the round-5 fits were scored.
+
+- **Basis:** 237 strict squalls are few, but the catalogue holds 1,223 accepted visibility collapses. The research notes (`docs/research/research_notes/Snow squall timing and place/learning_and_scoring.md`) argue that splitting the forecast helps only if the strict-versus-collapse step is strongly shrunk. An earlier two-stage recipe (`lgbm_aux_x`) had no radar inputs and no such shrinkage.
+- **Hypothesis H3:** with radar inputs, learning any collapse first and then a small strict correction ranks strict squalls better than learning them directly.
+
+| Candidate | What it is | Falsifiable mechanism check |
+|---|---|---|
+| `lgbm_radar_two_stage` | Same inputs as `lgbm_radar`. Stage 1: any catalogued collapse, 300 trees, scored on training winters it did not see. Stage 2: starts from those log-odds; depth-2 trees, L2 = 50, early stopping (`twostage.py`) | The gain over `lgbm_radar` is at least as large on the station-only label as on the strict label, since stage 1 learns from collapses the radar rule rejected |
+
+- **Rules:** reference `lgbm_radar` (seeds 0, 1, 2), m = 0.005, 2,000 day resamples, 60 and 180 min, at least 3 of 5 winters won. Holm family of one.
+- **Selection across rounds:** rounds 4–6 together test six radar candidates on the same 76 onset days. Whichever looks best is expected to look too good. Any reported gain needs a shrinkage estimate (`devstats.shrink_estimates`) and a check on data not used here, which is Connor's decision.

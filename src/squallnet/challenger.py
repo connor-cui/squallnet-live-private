@@ -429,6 +429,28 @@ def _impact():
 CANDIDATES["lgbm_radar_impact"] = _impact()
 
 
+# AI-assisted (Claude), 2026-12-26: round 6 (protocol section 12). lgbm_radar's inputs,
+# learned as any collapse first and a shrunk strict-squall correction second.
+def _two_stage():
+    from .features import INGREDIENTS, TRIGGER
+    cols = list(INGREDIENTS + TRIGGER) + _radar_cols()
+
+    def fit_fn(train, valid, seed):
+        from .twostage import TwoStageGBM
+        cat = pd.read_parquet(config.PROCESSED / "catalog_final.parquet")
+        cat = cat[cat["winter"].isin(sorted(train["winter"].unique()))]
+        return TwoStageGBM(cols, cat, TunedGBM(seed=seed).params, seed=seed).fit(train, valid)
+    fit_fn._extra_code = ("radarfx.py", "mrms.py", "twostage.py", "model_v3.py", "diagnostics.py")
+    fit_fn._opts = {"kind": "radar_two_stage"}
+    fit_fn._uses_extra = True
+    fit_fn._extra_data = ("catalog_final.parquet",)
+    fit_fn._columns = list(dict.fromkeys(KEEP + cols))
+    return fit_fn
+
+
+CANDIDATES["lgbm_radar_two_stage"] = _two_stage()
+
+
 # ---------- running ---------------------------------------------------------
 def load_frames(winters=DEV_WINTERS, extended: bool = False, new_features: bool = False,
                 radar: bool = False, impact: bool = False) -> dict:

@@ -100,8 +100,7 @@ def alt_targets(frames: dict, names: list, seeds=(0, 1, 2), horizons=(60, 180), 
       type_<k>        strict onsets with all three signals / two signals;
                       windows holding only the other kind are left out
       nbhd50          a strict onset at any station within 50 km"""
-    from .challenger import FastAPBootstrap, _parse, baseline_frame, oof_predictions
-    from .dataset import fast_fall
+    from .challenger import _parse, baseline_frame, oof_predictions
     base = baseline_frame(frames)
     names = list(dict.fromkeys([reference] + list(names)))
     for n in names:
@@ -111,8 +110,22 @@ def alt_targets(frames: dict, names: list, seeds=(0, 1, 2), horizons=(60, 180), 
             raise RuntimeError(f"{n}: rows do not line up")
         for h in horizons:
             base[f"{n}_p{h}"] = o[f"p{h}"].to_numpy()
+    return score_targets(base, names, seeds, horizons, n_boot, tag, log)
+
+
+def score_targets(base: pd.DataFrame, names: list, seeds=(0, 1, 2), horizons=(60, 180), n_boot: int = 1000,
+                  tag: str = "", log=print) -> dict:
+    """alt_targets on a frame that already holds <name>_p<h>; names[0] is the reference.
+    Adds two targets to the registered ones (2026-12-26, after round 4's first fits):
+      rejected_only   station-label onsets that the radar rule threw out. A model that
+                      only re-learned the radar rule cannot gain here
+      arrival         strict onsets with no echo within 10 km at issue time; rows with
+                      echo already there are left out"""
+    from .challenger import FastAPBootstrap
+    from .dataset import fast_fall
+    reference, winters = names[0], sorted(int(w) for w in base["winter"].unique())
     cat = pd.read_parquet(config.PROCESSED / "catalog_final.parquet")
-    cat = cat[cat["winter"].isin(sorted(frames)) & cat["strict"].astype(bool)].copy()
+    cat = cat[cat["winter"].isin(winters) & cat["strict"].astype(bool)].copy()
     cat["onset"] = pd.to_datetime(cat["onset"], utc=True)
     # R7 split (fixed 2026-12-10 before any radar result): strict events are by
     # definition not synoptic and almost never lake-wind (5%), so split by the
@@ -120,13 +133,16 @@ def alt_targets(frames: dict, names: list, seeds=(0, 1, 2), horizons=(60, 180), 
     # pressure jump: the classic frontal squall) vs two.
     cat["kind"] = np.where(cat["n_signals"] >= 3, "three_signal", "two_signal")
     sto = pd.read_parquet(config.PROCESSED / "catalog_station.parquet")
-    sto = sto[sto["winter"].isin(sorted(frames))]
+    sto = sto[sto["winter"].isin(winters)]
     sto_strict = sto[sto["strict"].astype(bool)].copy()
     t_strict = _next_onset(base, cat)
     t_fast = _next_onset(base, cat[fast_fall(cat).to_numpy()])
     t_slow = _next_onset(base, cat[~fast_fall(cat).to_numpy()])
     t_sto = _next_onset(base, sto_strict)
     t_nb = _next_onset(base, _neighbour_onsets(cat, 50.0))
+    kept = set(zip(cat["station"], cat["onset"]))
+    sto_on = pd.to_datetime(sto_strict["onset"], utc=True)
+    t_rej = _next_onset(base, sto_strict[[k not in kept for k in zip(sto_strict["station"], sto_on)]])
     issue = pd.to_datetime(base["issue"], utc=True)
     busy_sto = np.zeros(len(base), bool)                       # inside a station-only event
     for s, idx in base.groupby("station").groups.items():
@@ -138,12 +154,15 @@ def alt_targets(frames: dict, names: list, seeds=(0, 1, 2), horizons=(60, 180), 
             busy_sto[idx] |= ((t >= pd.Timestamp(r.drop_start)) & (t < pd.Timestamp(stop))).to_numpy()
     kinds = {k: _next_onset(base, cat[cat["kind"] == k]) for k in ("three_signal", "two_signal")}
     res = {"tag": tag, "reference": reference, "names": names, "seeds": list(seeds), "n_boot": n_boot,
-           "winters": sorted(frames), "targets": {}}
+           "winters": winters, "targets": {}}
     for h in horizons:
         specs = {"strict": (t_strict <= h, np.ones(len(base), bool)),
                  "fast_fall": (t_fast <= h, ~((t_slow <= h) & ~(t_fast <= h))),
                  "station_only": (t_sto <= h, ~busy_sto | (t_sto <= h)),
-                 "nbhd50": (t_nb <= h, np.ones(len(base), bool))}
+                 "nbhd50": (t_nb <= h, np.ones(len(base), bool)),
+                 "rejected_only": (t_rej <= h, (~busy_sto & (t_strict > h)) | (t_rej <= h))}
+        if "radar_cov10" in base:
+            specs["arrival"] = (t_strict <= h, base["radar_cov10"].to_numpy() == 0)
         for k, tk in kinds.items():
             specs[f"type_{k}"] = (tk <= h, ~((t_strict <= h) & ~(tk <= h)))
         for tname, (y, keep) in specs.items():

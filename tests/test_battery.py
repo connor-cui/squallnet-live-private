@@ -34,3 +34,17 @@ def test_day_leverage_with_identical_models_is_zero():
         d[f"n_p{h}"] = d[f"m_p{h}"]
     r = battery.day_leverage(d, "n", "m", 60)
     assert r["diff"] == 0 and r["onset_days"] == 1
+
+
+def test_false_alarm_anatomy_separates_near_misses_from_empty_alarms():
+    d = _rows()
+    d["m_p60"] = 0.0
+    d["vis_min_60"], d["radar_cov10"], d["radar_ring0_25_max"], d["radar_eta_min"] = 10.0, 0.0, 5.0, 240.0
+    first = d.index[d["y_60"] == 1][0]
+    late = d.index[(d["station"] == d.at[first, "station"]) & (d["issue"] == d.at[first, "issue"] - pd.Timedelta(hours=1))][0]
+    far = d.index[(d["station"] == d.at[first, "station"]) & (d["issue"] == d["issue"].iloc[0])][0]
+    d.loc[late, "y_180"] = 1
+    d.loc[[first, late, far], "m_p60"] = [0.9, 0.8, 0.7]
+    r = battery.false_alarm_anatomy(d, "m", alarms_per_event=0.75)
+    assert r["hits"] == 1
+    assert r["rows"] == {"onset 1-3 h later": 1, "echo did not come": 1}

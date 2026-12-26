@@ -20,7 +20,7 @@ from .evaluate import PlattCalibrator, average_precision
 
 HORIZONS = (30, 60, 120, 180)
 ROWS = ["station", "issue", "weight", "event_day", "winter", "tau_min"] + [f"y_{h}" for h in HORIZONS]
-CONTEXT = ["ssp_max_1h", "ssp_max_3h", "vis_last", "snow_60", "up_n_snow_lowvis_60", "hrrr_refc_max_3h",
+CONTEXT = ["ssp_max_1h", "ssp_max_3h", "vis_last", "vis_min_60", "snow_60", "up_n_snow_lowvis_60", "hrrr_refc_max_3h",
            "instability", "rh_0_2km", "wind_0_2km", "tw2_c", "dpres_60", "dtemp_60"]
 RADAR = ["radar_cov10", "radar_cov100", "radar_eta_min", "radar_motion_ok", "radar_ring0_25_max",
          "obj_eta_min", "obj_miss_km"]
@@ -182,6 +182,37 @@ def missed_onsets(rows: pd.DataFrame, m: str, h: int) -> dict:
             "medians_by_rank_third": d.groupby("third").median().astype(float).round(3).to_dict("index")}
 
 
+def false_alarm_anatomy(rows: pd.DataFrame, m: str, alarms_per_event: float = 5.0) -> dict:
+    """What followed the 60-min false alarms among the model's highest forecasts
+    (total alarm weight = alarms_per_event x onset weight). The hour after issue
+    is read from the same station's row one hour later, so alarms at the end of a
+    sampled run are counted as unknown."""
+    w, p, y = rows["weight"].to_numpy(float), rows[f"{m}_p60"].to_numpy(float), rows["y_60"].to_numpy(bool)
+    o = np.argsort(-p, kind="stable")
+    n = int(np.searchsorted(np.cumsum(w[o]), alarms_per_event * w[y].sum())) + 1
+    top = np.zeros(len(p), bool)
+    top[o[:n]] = True
+    key = ["station", "issue"]
+    nxt = rows[key + ["vis_min_60", "radar_cov10", "radar_ring0_25_max"]].copy()
+    nxt["issue"] -= pd.Timedelta(hours=1)
+    nxt.columns = key + ["vis_next", "cov_next", "max_next"]
+    cols = key + ["y_60", "y_180", "weight", "radar_cov10", "radar_eta_min", "vis_min_60"]
+    near = _near_onset(rows, 60, 50)
+    d = rows.loc[top, cols].assign(near=near[top]).astype({"station": str})
+    d = d.merge(nxt.astype({"station": str}), on=key, how="left")
+    fa = d[~d["y_60"].astype(bool)]
+    echo = fa[["radar_cov10", "cov_next"]].max(axis=1) >= 0.15
+    kind = np.select(
+        [fa["y_180"].astype(bool), fa["near"], fa["vis_next"].isna(), fa["vis_min_60"] <= 1, fa["vis_next"] <= 1,
+         (fa["vis_next"] <= 3) & echo, echo],
+        ["onset 1-3 h later", "onset within 50 km", "unknown", "visibility already <=1 mi", "visibility <=1 mi, not a strict onset",
+         "echo came, visibility 1-3 mi", "echo came, visibility stayed >3 mi"], "echo did not come")
+    share = fa.groupby(kind)["weight"].sum() / fa["weight"].sum()
+    return {"alarms": int(n), "hits": int(d["y_60"].sum()), "false_alarm_ratio": float(fa["weight"].sum() / d["weight"].sum()),
+            "share_of_false_alarm_weight": share.sort_values(ascending=False).round(4).to_dict(),
+            "rows": pd.Series(kind).value_counts().to_dict()}
+
+
 def run(models=("v1", "lgbm_tuned", "lgbm_radar"), seeds=(0, 1, 2), tag: str = "dev") -> dict:
     rows = load_rows()
     for m in models:
@@ -194,6 +225,8 @@ def run(models=("v1", "lgbm_tuned", "lgbm_radar"), seeds=(0, 1, 2), tag: str = "
         res[m] = {str(h): {"oracles": oracles(rows, m, h), "day_ranking": day_ranking(rows, m, h),
                            "slices": slices(rows, m, h), "missed_onsets": missed_onsets(rows, m, h)}
                   for h in (60, 180)}
+    for m in models:
+        res[m]["false_alarms"] = {str(k): false_alarm_anatomy(rows, m, k) for k in (1, 3, 10)}
     res["leverage"] = {f"{m}-{models[0]}@{h}": day_leverage(rows, m, models[0], h) for m in models[1:] for h in (60, 180)}
     out = config.RESULTS / "challengers" / f"battery_{tag}.json"
     out.write_text(json.dumps(res, indent=1, default=float))

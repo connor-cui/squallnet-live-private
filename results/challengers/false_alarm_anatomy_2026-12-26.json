@@ -1,0 +1,156 @@
+{
+ "v1": {
+  "1": {
+   "alarms": 200,
+   "hits": 18,
+   "false_alarm_ratio": 0.91,
+   "share_of_false_alarm_weight": {
+    "visibility <=1 mi, not a strict onset": 0.2857,
+    "echo came, visibility stayed >3 mi": 0.1758,
+    "echo did not come": 0.1538,
+    "visibility already <=1 mi": 0.1209,
+    "echo came, visibility 1-3 mi": 0.1099,
+    "onset within 50 km": 0.0604,
+    "unknown": 0.0549,
+    "onset 1-3 h later": 0.0385
+   },
+   "rows": {
+    "visibility <=1 mi, not a strict onset": 52,
+    "echo came, visibility stayed >3 mi": 32,
+    "echo did not come": 28,
+    "visibility already <=1 mi": 22,
+    "echo came, visibility 1-3 mi": 20,
+    "onset within 50 km": 11,
+    "unknown": 10,
+    "onset 1-3 h later": 7
+   }
+  },
+  "3": {
+   "alarms": 575,
+   "hits": 37,
+   "false_alarm_ratio": 0.938376982970396,
+   "share_of_false_alarm_weight": {
+    "echo did not come": 0.2422,
+    "echo came, visibility stayed >3 mi": 0.2048,
+    "visibility <=1 mi, not a strict onset": 0.1974,
+    "visibility already <=1 mi": 0.119,
+    "echo came, visibility 1-3 mi": 0.1189,
+    "unknown": 0.0449,
+    "onset within 50 km": 0.0373,
+    "onset 1-3 h later": 0.0355
+   },
+   "rows": {
+    "echo did not come": 126,
+    "echo came, visibility stayed >3 mi": 109,
+    "visibility <=1 mi, not a strict onset": 107,
+    "echo came, visibility 1-3 mi": 67,
+    "visibility already <=1 mi": 65,
+    "unknown": 23,
+    "onset within 50 km": 21,
+    "onset 1-3 h later": 20
+   }
+  },
+  "10": {
+   "alarms": 1791,
+   "hits": 71,
+   "false_alarm_ratio": 0.9645169478262356,
+   "share_of_false_alarm_weight": {
+    "echo did not come": 0.3307,
+    "echo came, visibility stayed >3 mi": 0.2098,
+    "visibility <=1 mi, not a strict onset": 0.1355,
+    "visibility already <=1 mi": 0.1199,
+    "echo came, visibility 1-3 mi": 0.1007,
+    "unknown": 0.0552,
+    "onset 1-3 h later": 0.0285,
+    "onset within 50 km": 0.0197
+   },
+   "rows": {
+    "echo did not come": 547,
+    "echo came, visibility stayed >3 mi": 352,
+    "visibility <=1 mi, not a strict onset": 243,
+    "visibility already <=1 mi": 218,
+    "echo came, visibility 1-3 mi": 185,
+    "unknown": 82,
+    "onset 1-3 h later": 55,
+    "onset within 50 km": 38
+   }
+  }
+ },
+ "lgbm_radar": {
+  "1": {
+   "alarms": 200,
+   "hits": 29,
+   "false_alarm_ratio": 0.855595667870036,
+   "share_of_false_alarm_weight": {
+    "visibility <=1 mi, not a strict onset": 0.2667,
+    "echo came, visibility stayed >3 mi": 0.2037,
+    "echo did not come": 0.1862,
+    "echo came, visibility 1-3 mi": 0.1862,
+    "onset within 50 km": 0.064,
+    "unknown": 0.0466,
+    "visibility already <=1 mi": 0.0349,
+    "onset 1-3 h later": 0.0116
+   },
+   "rows": {
+    "visibility <=1 mi, not a strict onset": 45,
+    "echo came, visibility stayed >3 mi": 35,
+    "echo did not come": 32,
+    "echo came, visibility 1-3 mi": 32,
+    "onset within 50 km": 11,
+    "unknown": 8,
+    "visibility already <=1 mi": 6,
+    "onset 1-3 h later": 2
+   }
+  },
+  "3": {
+   "alarms": 566,
+   "hits": 58,
+   "false_alarm_ratio": 0.9034635305454267,
+   "share_of_false_alarm_weight": {
+    "echo came, visibility stayed >3 mi": 0.2426,
+    "echo did not come": 0.2125,
+    "visibility <=1 mi, not a strict onset": 0.2069,
+    "echo came, visibility 1-3 mi": 0.1813,
+    "unknown": 0.048,
+    "visibility already <=1 mi": 0.0479,
+    "onset within 50 km": 0.0387,
+    "onset 1-3 h later": 0.0221
+   },
+   "rows": {
+    "echo came, visibility stayed >3 mi": 118,
+    "visibility <=1 mi, not a strict onset": 109,
+    "echo did not come": 108,
+    "echo came, visibility 1-3 mi": 90,
+    "visibility already <=1 mi": 26,
+    "unknown": 24,
+    "onset within 50 km": 21,
+    "onset 1-3 h later": 12
+   }
+  },
+  "10": {
+   "alarms": 1777,
+   "hits": 101,
+   "false_alarm_ratio": 0.9495228143595627,
+   "share_of_false_alarm_weight": {
+    "echo did not come": 0.2806,
+    "echo came, visibility stayed >3 mi": 0.2748,
+    "visibility <=1 mi, not a strict onset": 0.1696,
+    "echo came, visibility 1-3 mi": 0.1439,
+    "visibility already <=1 mi": 0.05,
+    "unknown": 0.0417,
+    "onset within 50 km": 0.0216,
+    "onset 1-3 h later": 0.0179
+   },
+   "rows": {
+    "echo came, visibility stayed >3 mi": 459,
+    "echo did not come": 452,
+    "visibility <=1 mi, not a strict onset": 288,
+    "echo came, visibility 1-3 mi": 242,
+    "visibility already <=1 mi": 90,
+    "unknown": 70,
+    "onset within 50 km": 41,
+    "onset 1-3 h later": 34
+   }
+  }
+ }
+}

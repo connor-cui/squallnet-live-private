@@ -661,20 +661,21 @@ class FastAPBootstrap:
             ok = np.flatnonzero(~np.isnan(s))
             o = ok[np.argsort(-s[ok], kind="stable")]
             ss = s[o]
-            last = np.flatnonzero(np.r_[ss[1:] != ss[:-1], True]) if len(ss) else np.zeros(0, int)
             yo = self.y[o]
-            # precomputed per method (audit 2026-12-02, speed): positive and
-            # negative base weights and day codes in score order
-            self.prep[k] = (np.where(yo, self.w[o], 0.0), np.where(yo, 0.0, self.w[o]), codes[o], last)
+            # 2026-12-26 (speed, same values): precision only matters at score groups that
+            # hold an onset, so a resample needs one row per such group and one column per day
+            grp = np.cumsum(np.r_[0, ss[1:] != ss[:-1]]) if len(ss) else np.zeros(0, int)
+            hold = np.unique(grp[yo])
+            cell = np.searchsorted(hold, grp)              # rows below the last onset fall outside
+            tab = np.zeros((2, len(hold) + 1, self.n_days))
+            np.add.at(tab, (np.where(yo, 0, 1), cell, codes[o]), self.w[o])
+            self.prep[k] = np.cumsum(tab[:, :-1], axis=1)
 
     def _ap(self, k, mult):
-        wp, wn, dc, ends = self.prep[k]
-        if mult is None:
-            a, b, P = np.cumsum(wp)[ends], np.cumsum(wn)[ends], self.pos_w.sum()
-        else:
-            m = mult[dc]
-            a, b, P = np.cumsum(wp * m)[ends], np.cumsum(wn * m)[ends], np.sum(self.pos_w * mult[self.pos_day])
-        if P <= 0 or not len(ends):
+        m = np.ones(self.n_days) if mult is None else mult
+        a, b = self.prep[k] @ m
+        P = np.sum(self.pos_w * m[self.pos_day])
+        if P <= 0 or not len(a):
             return float("nan")
         prec = np.divide(a, a + b, out=np.zeros_like(a), where=(a + b) > 0)
         return float(np.sum(np.diff(np.r_[0.0, a / P]) * prec))

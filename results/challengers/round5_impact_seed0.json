@@ -1,0 +1,247 @@
+{
+ "seeds": [
+  0
+ ],
+ "horizons": {
+  "60": {
+   "ap": {
+    "lgbm_radar": 0.06601632243322467,
+    "lgbm_radar_impact": 0.06318140587975302,
+    "lgbm_tuned": 0.04219338706643998,
+    "v1": 0.03794728032821616
+   },
+   "by_winter": {
+    "lgbm_radar": {
+     "2020": 0.0941781571385315,
+     "2021": 0.11418100513307822,
+     "2022": 0.0443189666834932,
+     "2023": 0.053988410564725114,
+     "2024": 0.12004748017691186
+    },
+    "lgbm_radar_impact": {
+     "2020": 0.08013237646900372,
+     "2021": 0.07743819709273936,
+     "2022": 0.04689966127360263,
+     "2023": 0.08333362464537383,
+     "2024": 0.13921691273693945
+    },
+    "lgbm_tuned": {
+     "2020": 0.04451562589505475,
+     "2021": 0.09348704441143164,
+     "2022": 0.03121672057134869,
+     "2023": 0.07879645869675954,
+     "2024": 0.04175731018410197
+    },
+    "v1": {
+     "2020": 0.06825243479837842,
+     "2021": 0.05975222382313149,
+     "2022": 0.03932033686034039,
+     "2023": 0.048582101295474786,
+     "2024": 0.05198998052762544
+    }
+   },
+   "candidate_minus": {
+    "lgbm_radar": {
+     "point": -0.0028349165534716503,
+     "ci95": [
+      -0.02435978009852109,
+      0.018748102201226188
+     ],
+     "p_one_sided": 0.5865,
+     "winters_won": 3
+    },
+    "lgbm_tuned": {
+     "point": 0.02098801881331304,
+     "ci95": [
+      -0.0003701086238272968,
+      0.04705791552916055
+     ],
+     "p_one_sided": 0.0285,
+     "winters_won": 4
+    },
+    "v1": {
+     "point": 0.025234125551536854,
+     "ci95": [
+      -0.0001946784382169659,
+      0.05185576490736963
+     ],
+     "p_one_sided": 0.026,
+     "winters_won": 5
+    }
+   }
+  },
+  "180": {
+   "ap": {
+    "lgbm_radar": 0.059603269755526433,
+    "lgbm_radar_impact": 0.05112085728508229,
+    "lgbm_tuned": 0.05295058485054283,
+    "v1": 0.03810743933554325
+   },
+   "by_winter": {
+    "lgbm_radar": {
+     "2020": 0.05658169890373345,
+     "2021": 0.09979381026778487,
+     "2022": 0.03674442396381963,
+     "2023": 0.07808803367956849,
+     "2024": 0.057064214811840853
+    },
+    "lgbm_radar_impact": {
+     "2020": 0.04230735553131286,
+     "2021": 0.08766203814912667,
+     "2022": 0.03509468856431819,
+     "2023": 0.0827933002570172,
+     "2024": 0.05437092240856224
+    },
+    "lgbm_tuned": {
+     "2020": 0.025498264957982134,
+     "2021": 0.09111072236083813,
+     "2022": 0.043267575464566055,
+     "2023": 0.07322375456105093,
+     "2024": 0.04523846482808627
+    },
+    "v1": {
+     "2020": 0.04674568140359609,
+     "2021": 0.054166900146094224,
+     "2022": 0.033954307109412565,
+     "2023": 0.04959316545365306,
+     "2024": 0.041561084045729516
+    }
+   },
+   "candidate_minus": {
+    "lgbm_radar": {
+     "point": -0.008482412470444144,
+     "ci95": [
+      -0.018764966121315545,
+      0.0014447895733232764
+     ],
+     "p_one_sided": 0.945,
+     "winters_won": 1
+    },
+    "lgbm_tuned": {
+     "point": -0.0018297275654605427,
+     "ci95": [
+      -0.01477360434449771,
+      0.010906968988954496
+     ],
+     "p_one_sided": 0.5675,
+     "winters_won": 3
+    },
+    "v1": {
+     "point": 0.013013417949539037,
+     "ci95": [
+      0.0017690830152864523,
+      0.025930041445061655
+     ],
+     "p_one_sided": 0.0125,
+     "winters_won": 4
+    }
+   }
+  }
+ },
+ "false_alarms": {
+  "lgbm_radar": {
+   "1": {
+    "alarms": 197,
+    "hits": 28,
+    "false_alarm_ratio": 0.8600874453466584,
+    "share_of_false_alarm_weight": {
+     "visibility <=1 mi, not a strict onset": 0.2372,
+     "echo came, visibility stayed >3 mi": 0.2266,
+     "echo did not come": 0.2167,
+     "echo came, visibility 1-3 mi": 0.1627,
+     "onset within 50 km": 0.0639,
+     "unknown": 0.0465,
+     "visibility already <=1 mi": 0.0349,
+     "onset 1-3 h later": 0.0116
+    },
+    "rows": {
+     "visibility <=1 mi, not a strict onset": 40,
+     "echo came, visibility stayed >3 mi": 39,
+     "echo did not come": 35,
+     "echo came, visibility 1-3 mi": 28,
+     "onset within 50 km": 11,
+     "unknown": 8,
+     "visibility already <=1 mi": 6,
+     "onset 1-3 h later": 2
+    }
+   },
+   "3": {
+    "alarms": 568,
+    "hits": 55,
+    "false_alarm_ratio": 0.9084567962068701,
+    "share_of_false_alarm_weight": {
+     "echo came, visibility stayed >3 mi": 0.2338,
+     "echo did not come": 0.2337,
+     "visibility <=1 mi, not a strict onset": 0.1893,
+     "echo came, visibility 1-3 mi": 0.1782,
+     "visibility already <=1 mi": 0.0586,
+     "unknown": 0.0478,
+     "onset within 50 km": 0.0366,
+     "onset 1-3 h later": 0.022
+    },
+    "rows": {
+     "echo came, visibility stayed >3 mi": 116,
+     "echo did not come": 116,
+     "visibility <=1 mi, not a strict onset": 100,
+     "echo came, visibility 1-3 mi": 93,
+     "visibility already <=1 mi": 32,
+     "unknown": 24,
+     "onset within 50 km": 20,
+     "onset 1-3 h later": 12
+    }
+   }
+  },
+  "lgbm_radar_impact": {
+   "1": {
+    "alarms": 194,
+    "hits": 26,
+    "false_alarm_ratio": 0.8700162479690039,
+    "share_of_false_alarm_weight": {
+     "visibility <=1 mi, not a strict onset": 0.2633,
+     "echo came, visibility stayed >3 mi": 0.2346,
+     "echo did not come": 0.2028,
+     "echo came, visibility 1-3 mi": 0.1958,
+     "unknown": 0.0517,
+     "onset within 50 km": 0.023,
+     "visibility already <=1 mi": 0.0172,
+     "onset 1-3 h later": 0.0115
+    },
+    "rows": {
+     "visibility <=1 mi, not a strict onset": 45,
+     "echo came, visibility stayed >3 mi": 40,
+     "echo did not come": 33,
+     "echo came, visibility 1-3 mi": 32,
+     "unknown": 9,
+     "onset within 50 km": 4,
+     "visibility already <=1 mi": 3,
+     "onset 1-3 h later": 2
+    }
+   },
+   "3": {
+    "alarms": 576,
+    "hits": 55,
+    "false_alarm_ratio": 0.9087643019596029,
+    "share_of_false_alarm_weight": {
+     "echo came, visibility stayed >3 mi": 0.2645,
+     "visibility <=1 mi, not a strict onset": 0.2381,
+     "echo came, visibility 1-3 mi": 0.1942,
+     "echo did not come": 0.1882,
+     "visibility already <=1 mi": 0.0402,
+     "unknown": 0.0365,
+     "onset within 50 km": 0.0274,
+     "onset 1-3 h later": 0.011
+    },
+    "rows": {
+     "echo came, visibility stayed >3 mi": 137,
+     "visibility <=1 mi, not a strict onset": 123,
+     "echo did not come": 100,
+     "echo came, visibility 1-3 mi": 98,
+     "visibility already <=1 mi": 22,
+     "unknown": 20,
+     "onset within 50 km": 15,
+     "onset 1-3 h later": 6
+    }
+   }
+  }
+ }
+}

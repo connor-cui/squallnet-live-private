@@ -1,0 +1,309 @@
+{
+ "tag": "round5_impact_seed0",
+ "reference": "lgbm_radar",
+ "names": [
+  "lgbm_radar",
+  "lgbm_radar_impact"
+ ],
+ "seeds": [
+  0
+ ],
+ "n_boot": 1000,
+ "winters": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "targets": {
+  "strict@60": {
+   "positives": 200,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_radar": 0.06601632243322467,
+    "lgbm_radar_impact": 0.06318140587975302
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.0028349165534716503,
+     "ci95": [
+      -0.02497454318119335,
+      0.019930241978155544
+     ],
+     "share_above_0": 0.405
+    }
+   }
+  },
+  "fast_fall@60": {
+   "positives": 136,
+   "rows": 1203957,
+   "ap": {
+    "lgbm_radar": 0.0686461739165039,
+    "lgbm_radar_impact": 0.056750806555002774
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.011895367361501132,
+     "ci95": [
+      -0.040804393779570874,
+      0.011854546053493743
+     ],
+     "share_above_0": 0.192
+    }
+   }
+  },
+  "station_only@60": {
+   "positives": 253,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_radar": 0.06705570009363544,
+    "lgbm_radar_impact": 0.05650683355420172
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.010548866539433724,
+     "ci95": [
+      -0.047467565526704995,
+      0.015443567923769108
+     ],
+     "share_above_0": 0.299
+    }
+   }
+  },
+  "nbhd50@60": {
+   "positives": 435,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_radar": 0.07100322921893365,
+    "lgbm_radar_impact": 0.06478807137920069
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.006215157839732963,
+     "ci95": [
+      -0.02704722842821554,
+      0.012814951727517279
+     ],
+     "share_above_0": 0.317
+    }
+   }
+  },
+  "rejected_only@60": {
+   "positives": 65,
+   "rows": 1203821,
+   "ap": {
+    "lgbm_radar": 0.012549595987892298,
+    "lgbm_radar_impact": 0.007359567207917773
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.005190028779974524,
+     "ci95": [
+      -0.03743477844836327,
+      0.005534247424472519
+     ],
+     "share_above_0": 0.338
+    }
+   }
+  },
+  "arrival@60": {
+   "positives": 76,
+   "rows": 937360,
+   "ap": {
+    "lgbm_radar": 0.07861248981404972,
+    "lgbm_radar_impact": 0.08109989628800368
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": 0.002487406473953957,
+     "ci95": [
+      -0.039965299189815714,
+      0.05230583609306229
+     ],
+     "share_above_0": 0.621
+    }
+   }
+  },
+  "type_three_signal@60": {
+   "positives": 136,
+   "rows": 1203957,
+   "ap": {
+    "lgbm_radar": 0.06634273480627574,
+    "lgbm_radar_impact": 0.05935285599688659
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.006989878809389151,
+     "ci95": [
+      -0.03486490363470077,
+      0.02402210178391203
+     ],
+     "share_above_0": 0.34
+    }
+   }
+  },
+  "type_two_signal@60": {
+   "positives": 64,
+   "rows": 1203885,
+   "ap": {
+    "lgbm_radar": 0.011183810334536658,
+    "lgbm_radar_impact": 0.01128318490358095
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": 9.937456904429189e-05,
+     "ci95": [
+      -0.026318012794866834,
+      0.005924649398486758
+     ],
+     "share_above_0": 0.532
+    }
+   }
+  },
+  "strict@180": {
+   "positives": 662,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_radar": 0.059603269755526433,
+    "lgbm_radar_impact": 0.05112085728508229
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.008482412470444144,
+     "ci95": [
+      -0.01883151986549884,
+      0.0011289888810060514
+     ],
+     "share_above_0": 0.063
+    }
+   }
+  },
+  "fast_fall@180": {
+   "positives": 433,
+   "rows": 1203792,
+   "ap": {
+    "lgbm_radar": 0.05642660313732582,
+    "lgbm_radar_impact": 0.043928260164189145
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.012498342973136678,
+     "ci95": [
+      -0.028140769710605744,
+      0.0007294238819558187
+     ],
+     "share_above_0": 0.045
+    }
+   }
+  },
+  "station_only@180": {
+   "positives": 848,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_radar": 0.06050287492169831,
+    "lgbm_radar_impact": 0.05102658493409988
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.009476289987598432,
+     "ci95": [
+      -0.02560130542021648,
+      0.0023993572505042198
+     ],
+     "share_above_0": 0.135
+    }
+   }
+  },
+  "nbhd50@180": {
+   "positives": 1304,
+   "rows": 1204021,
+   "ap": {
+    "lgbm_radar": 0.08518430870441498,
+    "lgbm_radar_impact": 0.08309074413575547
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.0020935645686595145,
+     "ci95": [
+      -0.011808626287918688,
+      0.008326989050749621
+     ],
+     "share_above_0": 0.416
+    }
+   }
+  },
+  "rejected_only@180": {
+   "positives": 222,
+   "rows": 1203359,
+   "ap": {
+    "lgbm_radar": 0.009556912985847012,
+    "lgbm_radar_impact": 0.007283318263768391
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.002273594722078621,
+     "ci95": [
+      -0.014412521194522843,
+      0.0029680692712679008
+     ],
+     "share_above_0": 0.381
+    }
+   }
+  },
+  "arrival@180": {
+   "positives": 310,
+   "rows": 937360,
+   "ap": {
+    "lgbm_radar": 0.07120941719703132,
+    "lgbm_radar_impact": 0.055326927804599024
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.015882489392432295,
+     "ci95": [
+      -0.03699131608106703,
+      0.005967063172063522
+     ],
+     "share_above_0": 0.122
+    }
+   }
+  },
+  "type_three_signal@180": {
+   "positives": 444,
+   "rows": 1203803,
+   "ap": {
+    "lgbm_radar": 0.05896244221874068,
+    "lgbm_radar_impact": 0.04704479237736339
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.01191764984137729,
+     "ci95": [
+      -0.025953862726970665,
+      0.0015699311993012618
+     ],
+     "share_above_0": 0.062
+    }
+   }
+  },
+  "type_two_signal@180": {
+   "positives": 218,
+   "rows": 1203577,
+   "ap": {
+    "lgbm_radar": 0.009690650936344865,
+    "lgbm_radar_impact": 0.009511542852563148
+   },
+   "minus_reference": {
+    "lgbm_radar_impact": {
+     "point": -0.00017910808378171668,
+     "ci95": [
+      -0.006320259526279274,
+      0.0013715742377215891
+     ],
+     "share_above_0": 0.433
+    }
+   }
+  }
+ }
+}

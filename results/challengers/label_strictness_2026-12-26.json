@@ -1,0 +1,122 @@
+{
+ "why_not_strict": {
+  "v1": {
+   "200": {
+    "false_alarms": 182,
+    "with_catalogued_non_strict_event": 12,
+    "conditions_failed": {
+     "fewer than 2 signals": 2,
+     "no recovery in 90 min": 1,
+     "synoptic duration": 1,
+     "lake effect": 1,
+     "too warm or unknown": 2,
+     "radar: echo too broad": 4,
+     "radar: no echo or no data": 2
+    }
+   },
+   "600": {
+    "false_alarms": 560,
+    "with_catalogued_non_strict_event": 24,
+    "conditions_failed": {
+     "fewer than 2 signals": 4,
+     "no recovery in 90 min": 4,
+     "synoptic duration": 5,
+     "lake effect": 2,
+     "too warm or unknown": 7,
+     "radar: echo too broad": 6,
+     "radar: no echo or no data": 4
+    }
+   }
+  },
+  "lgbm_tuned": {
+   "200": {
+    "false_alarms": 183,
+    "with_catalogued_non_strict_event": 5,
+    "conditions_failed": {
+     "fewer than 2 signals": 2,
+     "no recovery in 90 min": 0,
+     "synoptic duration": 0,
+     "lake effect": 1,
+     "too warm or unknown": 0,
+     "radar: echo too broad": 2,
+     "radar: no echo or no data": 1
+    }
+   },
+   "600": {
+    "false_alarms": 558,
+    "with_catalogued_non_strict_event": 22,
+    "conditions_failed": {
+     "fewer than 2 signals": 7,
+     "no recovery in 90 min": 1,
+     "synoptic duration": 1,
+     "lake effect": 3,
+     "too warm or unknown": 3,
+     "radar: echo too broad": 6,
+     "radar: no echo or no data": 5
+    }
+   }
+  },
+  "lgbm_radar": {
+   "200": {
+    "false_alarms": 171,
+    "with_catalogued_non_strict_event": 16,
+    "conditions_failed": {
+     "fewer than 2 signals": 4,
+     "no recovery in 90 min": 0,
+     "synoptic duration": 0,
+     "lake effect": 3,
+     "too warm or unknown": 3,
+     "radar: echo too broad": 1,
+     "radar: no echo or no data": 8
+    }
+   },
+   "600": {
+    "false_alarms": 539,
+    "with_catalogued_non_strict_event": 26,
+    "conditions_failed": {
+     "fewer than 2 signals": 9,
+     "no recovery in 90 min": 0,
+     "synoptic duration": 0,
+     "lake effect": 4,
+     "too warm or unknown": 4,
+     "radar: echo too broad": 1,
+     "radar: no echo or no data": 11
+    }
+   }
+  }
+ },
+ "any_collapse": {
+  "0.5": {
+   "positives": 8336,
+   "event_rate": 0.006973893440539864,
+   "ap": {
+    "ssp": 0.017404100358668774,
+    "v1": 0.014378375873195775,
+    "lgbm_tuned": 0.014714582391415907,
+    "lgbm_radar": 0.02123282940881699
+   },
+   "lift": {
+    "ssp": 2.495607440385766,
+    "v1": 2.0617429841432613,
+    "lgbm_tuned": 2.1099522837384823,
+    "lgbm_radar": 3.044616266343942
+   }
+  },
+  "1.0": {
+   "positives": 14642,
+   "event_rate": 0.0123783564796726,
+   "ap": {
+    "ssp": 0.02650004634276312,
+    "v1": 0.02643470509839705,
+    "lgbm_tuned": 0.028809469667853083,
+    "lgbm_radar": 0.044697224456625655
+   },
+   "lift": {
+    "ssp": 2.1408372255461194,
+    "v1": 2.135558556728222,
+    "lgbm_tuned": 2.32740668885754,
+    "lgbm_radar": 3.610917534167498
+   }
+  }
+ }
+}

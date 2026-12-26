@@ -213,6 +213,42 @@ def false_alarm_anatomy(rows: pd.DataFrame, m: str, alarms_per_event: float = 5.
             "rows": pd.Series(kind).value_counts().to_dict()}
 
 
+def why_not_strict(rows: pd.DataFrame, m: str, alarms: int = 200) -> dict:
+    """For the top 60-min alarms that are not hits: the catalogued event (any class)
+    that started at the station within the hour, and the strict conditions it failed.
+    The label tested radar only on events that passed everything else."""
+    cat = pd.read_parquet(config.PROCESSED / "catalog_final.parquet")
+    cat = cat[cat["winter"].isin(rows["winter"].unique())]
+    cat["onset"] = pd.to_datetime(cat["onset"], utc=True)
+    top = rows.iloc[np.argsort(-rows[f"{m}_p60"].to_numpy(float), kind="stable")[:alarms]]
+    fa = top[~top["y_60"].astype(bool)]
+    fails = {"fewer than 2 signals": lambda e: e.n_signals < 2, "no recovery in 90 min": lambda e: not e.recovered,
+             "synoptic duration": lambda e: bool(e.synoptic), "lake effect": lambda e: bool(e.lake_effect_final),
+             "too warm or unknown": lambda e: bool(e.warm), "radar: echo too broad": lambda e: e.radar_class == "broad_echo",
+             "radar: no echo or no data": lambda e: e.radar_class in ("no_echo", "radar_missing")}
+    count, with_event = dict.fromkeys(fails, 0), 0
+    for r in fa.itertuples(index=False):
+        ev = cat[(cat["station"] == str(r.station)) & (cat["onset"] > r.issue) & (cat["onset"] <= r.issue + pd.Timedelta(minutes=60))]
+        if len(ev):
+            with_event += 1
+            for k, f in fails.items():
+                count[k] += f(next(ev.itertuples(index=False)))
+    return {"false_alarms": len(fa), "with_catalogued_non_strict_event": with_event, "conditions_failed": count}
+
+
+def any_collapse_scores(rows: pd.DataFrame, models, vis_mi: float = 1.0) -> dict:
+    """Skill for a plainer target: visibility above vis_mi over the past hour and at
+    or below it in the next one (read from the station's row an hour later)."""
+    nxt = rows[["station", "issue", "vis_min_60"]].copy()
+    nxt["issue"] -= pd.Timedelta(hours=1)
+    d = rows.merge(nxt.rename(columns={"vis_min_60": "vis_next"}), on=["station", "issue"], how="left")
+    ok = (d["vis_min_60"] > vis_mi).to_numpy() & d["vis_next"].notna().to_numpy()
+    y, w = (d["vis_next"] <= vis_mi).to_numpy()[ok], d["weight"].to_numpy(float)[ok]
+    rate = float(np.average(y, weights=w))
+    ap = {m: average_precision(d[f"{m}_p60"].to_numpy(float)[ok], y, w) for m in models}
+    return {"positives": int(y.sum()), "event_rate": rate, "ap": ap, "lift": {m: v / rate for m, v in ap.items()}}
+
+
 def run(models=("v1", "lgbm_tuned", "lgbm_radar"), seeds=(0, 1, 2), tag: str = "dev") -> dict:
     rows = load_rows()
     for m in models:

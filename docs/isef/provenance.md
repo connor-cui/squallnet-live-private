@@ -155,3 +155,5 @@ AI-assisted (Claude), 2026-12-10. Connor's request is quoted in `docs/experiment
 | `dev-diag --base v1 --horizon 60` (zero-fit diagnostics) | 2026-12-10 | Claude | Delegated | Exploratory only |
 | MRMS radar download for the sampled development days (`mrms-fetch`, public AWS bucket, polite sequential requests in three processes) | 2026-12-10 | Claude | Delegated (the download-command rule is set aside by Connor's explicit instruction; recorded here) | All round-4 results |
 | Radar feature tables, R2 screen, R6–R8 scorer, round-4 comparison, R9 reruns (run sheet steps 1, 2, 7, 10, 11) | 2026-12-10 onwards | Claude | Delegated | Exploratory only, until Connor reruns them |
+| Evaluation battery, false-alarm anatomy, label-rule check (R6–R8), v1 + radar blend (R11) on cached development predictions | 2026-12-26 | Claude | Delegated ("nightly work shift", Connor's words in the session of 2026-12-26) | Exploratory only, until Connor reruns them |
+| Round-5 registration (protocol section 11), band-impact features and fits | 2026-12-26 | Claude | Delegated; Claude chose the hypothesis from the false-alarm anatomy | Exploratory only, until Connor reruns them |

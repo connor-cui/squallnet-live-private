@@ -26,3 +26,5 @@ docs/isef/private/
 # Research files from 2026-12-05 that contain a Windows username path; keep them local
 docs/research/reports/SquallNet ISEF alignment prompt gaps.md
 docs/research/research_notes/SquallNet ISEF alignment prompt gaps/
+# rebuilt in about 6 min by: squallnet radar-impact --winter W
+data/processed/radar_impact_*.parquet

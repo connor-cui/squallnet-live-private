@@ -817,6 +817,12 @@ def cmd_challenger_compare(a):
 
 
 
+def cmd_radar_impact(a):
+    # AI-assisted (Claude), 2026-12-26, see ai_log.md
+    from . import bandimpact
+    bandimpact.build_winter(a.winter)
+
+
 def cmd_dev_ledger(a):
     # AI-assisted (Claude), 2026-12-06, see ai_log.md (audit item 9)
     from .devstats import ledger
@@ -1239,6 +1245,8 @@ def main(argv=None):
     p.add_argument("--impact", action="store_true", help="join radar_impact columns (needed by round 5)")
     p.add_argument("--reference", default="v1", help="model the others are compared with")
     p.add_argument("--decision-run", action="store_true"); p.set_defaults(f=cmd_challenger_compare)
+    p = sub.add_parser("radar-impact", help="what bands did at stations they crossed, for one development winter (round 5)")
+    p.add_argument("--winter", type=int, required=True); p.set_defaults(f=cmd_radar_impact)
     p = sub.add_parser("alt-targets", help="campaign R6-R8: AP under alternative targets (report only)")
     p.add_argument("--names", required=True); p.add_argument("--seeds", default="0,1,2")
     p.add_argument("--n-boot", type=int, default=1000); p.add_argument("--tag", required=True)
